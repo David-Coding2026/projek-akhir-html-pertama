@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turn Base RPG "Undertale"</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0c0c1a;
+            --border-orange: #f0a500;
+            --border-cyan: #00fff5;
+            --text-yellow: #ffcc00;
+            --text-cyan: #00fff5;
+            --glow-cyan: 0 0 10px #00fff5, 0 0 15px #00fff5;
+            --glow-orange: 0 0 10px #f0a500, 0 0 10px #f0a500;
+            --text-shadow-cyan: 1px 1px 2px #000, 0 0 5px #00fff5;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Press Start 2P', cursive; /* Font pixel */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        body::before {
+            content: "";
+            position: fixed; /* Menempel di layar */
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* Pola garis horizontal tipis */
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 2px; /* Jarak antar garis */
+            z-index: 999; /* Selalu di atas konten */
+            pointer-events: none; /* Klik bisa menembus lapisan ini */
+            
+        }
+
+        /* Header Section */
+        header {
+            border: 4px solid var(--border-orange);
+            padding: 19px;
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: var(--glow-orange);
+            margin-bottom: 30px;
+        }
+        
+        footer {
+            border: 4px solid var(--border-orange);
+            padding: 19px;
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: var(--glow-orange);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--text-yellow);
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #02ddff;
+        }
+
+        h3 {
+            color: var(--text-yellow);
+            font-size: 15px;
+            margin-bottom: 5px;
+            text-align: left;
+
+
+        }
+
+        nav a {
+            color: var(--text-cyan);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+
+        /* Main Content Box */
+        .main-container {
+            border: 4px solid var(--border-cyan);
+            padding: 30px;
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: var(--glow-cyan);
+        }
+
+        .sub-container {
+            background-color: #121224;
+            border: 1px solid var(--border-cyan);
+            padding: 30px;
+            width: 92%;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: var(--glow-cyan)
+            
+        }
+
+        h2 {
+            color: var(--text-cyan);
+            margin-bottom: 25px;
+            font-size: 18px;
+            
+        }
+
+        /* Image Styling */
+        .image-box {
+            border: 3px solid #000;
+            background-color: #ffcc00;
+            padding: 2px;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 1px;
+        }
+
+        #about-section .image-box {
+        display: flex;
+        justify-content: center; /* Mengetengahkan secara horizontal */
+        align-items: center;     /* Mengetengahkan secara vertikal */
+        background-color: #121224; /* Warna kuning latar belakang kamu */
+        height: 300px;           /* Tentukan tinggi tetap agar efek 'fit' terlihat */
+        overflow: hidden;        /* Memotong bagian gambar yang keluar box */
+        }
+
+        #about-section .image-box img {
+        width: auto;             /* Biarkan lebar otomatis */
+        height: 100%;            /* Paksa tinggi gambar mengikuti tinggi box */
+        object-fit: contain;     /* Gambar akan muat di dalam box tanpa terpotong */
+        display: block;
+        }
+        
+
+        .caption {
+            font-size: 10px;
+            margin: 15px 0;
+            text-transform: uppercase;
+        }
+
+        /* Text Content */
+        .content {
+            text-align: justify;
+            word-spacing: -2px;
+            padding: 0 10px;
+        }
+
+        .neon-divider {
+            border: none;
+            height: 4px;
+            width: 80%;
+            margin: 40px auto; /* Memberikan jarak atas dan bawah */
+            background-color: var(--border-orange); /* Inti lampu  */
+            border-radius: 10px;
+            /* Efek pendaran neon (Glow) */
+            box-shadow: 
+                0 0 7px #fff,
+                0 0 10px #ffffff,
+                0 0 21px var(--border-orange),
+                0 0 42px var(--border-orange),
+                0 0 82px var(--border-orange);
+            position: relative;
+            animation: neon-flicker 2s infinite alternate;
+        }
+
+        @keyframes neon-flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+            opacity: 1;
+        }
+            20%, 22%, 24%, 55% {
+            opacity: 0.5;
+        }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Turn Base RPG "Undertale"</h1>
+        <nav>
+            <a href="#about-section">ABOUT</a>
+            <a href="#stories-section">STORIES</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <div class="sub-container" id="about-section">
+            <h2>About</h2>
+
+            <div class="image-box">
+            <img src="https://i.pinimg.com/originals/d8/6b/1c/d86b1c5310adddc9592dfe374ccaf51f.gif" alt="Aku">
+            </div>
+
+            <p class="caption">Selamat Datang di Blogku</p>
+
+            <div class="content">
+                <p>
+                    Halo! Namaku <strong>David</strong>, dan ini blog saya untuk bab terakhir codedex dari kursus HTML saya 🌟💻. 
+                    Ini perjalanan yang menyenangkan, tidak sabar untuk segera memulai kursus lainnya ✨.
+                    Untuk blog ini, saya akan memposting tentang video game PIXEL bernama <strong>Undertale</strong> 
+                </p>
+            </div>
+        </div>
+
+        <hr class="neon-divider">
+        <div class="sub-container" id="stories-section">
+            <h2>Stories</h2>
+            <h3> 🕹️ Undertale</h3>
+             <br>
+
+
+            <div class="image-box">
+                <video src="1234.mp4" controls loop autoplay muted></video>
+            </div>
+
+            <h3> 🌟 Apa itu Undertale ?</h3><br>
+
+            <div class="content">
+                <p>
+                    <strong>Undertale</strong> merupakan game RPG indie buatan <u>Toby Fox</u> tentang anak manusia yang jatuh ke <i>Underground</i>,
+                    dunia bawah tanah berisi monster yang disegel sihir setalah kalah perang melawan manusia.
+                 </p>
+            </div>
+            <br>
+            <h3> 🌟 Genre Undertale ?</h3><br>
+
+            <div class="content">
+                <ul>
+                    <li>Permainan Bermain Peran Indie : Sebuah game <i>role-playing</i> 2D bergaya retro di mana pemain mengendalikan seorang anak manusia yang menjelajahi dunia bawah tanah.</li><br>
+                    <li>Narasi Pasifis : Pemain tidak diharuskan membunuh siapa pun; permainan ini sangat menekankan untuk mengampuni monster dan menawarkan beberapa akhir cerita bercabang berdasarkan tindakan tersebut.</li><br>
+                    <li>Pertarungan Seperti "Bullet Hell" : Alih-alih menu berbasis giliran yang sederhana, sistem pertempuran mengharuskan pemain untuk menghindari serangan musuh secara real-time, mirip dengan game "bullet hell".</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="neon-divider">
+        <div class="sub-container">
+            
+            <h2>Prolog</h2>
+             <br>
+            <h3> 🌟 Permulaan</h3><br>
+            <div class="image-box">
+            <img src="https://m.gjcdn.net/fireside-post-image/900/31541787-ll-k9czac2k-v4.webp" alt="Permulaan">
+            </div>
+
+            <div class="content">
+                <p>
+                    Dahulu kala, dua ras memerintah Bumi secara berdampingan: 
+                    Manusia dan Monster. Namun, suatu hari perang pecah di antara keduanya. 
+                    Setelah pertempuran yang panjang, umat manusia berhasil memenangkan peperangan tersebut. 
+                    <br><br>
+                    Sebagai hukuman, para monster dibuang ke bawah tanah (the Underground) dan disegel dengan mantra sihir yang kuat agar tidak bisa kembali ke permukaan. 
+
+                
+                </p>
+            </div>
+            <br>
+            <h3> 🌟 Gunung Ebott</h3><br>
+            <div class="image-box">
+            <img src="https://m.gjcdn.net/fireside-post-image/900/42927679-j6j8uk3n-v4.webp" alt="Ebott">
+            </div>
+
+            <div class="content">
+                <p>
+                    Legenda mengatakan bahwa siapa pun yang mendaki puncak Gunung 
+                    Ebott akan menghilang tanpa jejak. Entah karena mencari perlindungan 
+                    dari badai atau sekadar rasa ingin tahu yang berbahaya, seorang anak 
+                    manusia mendaki gunung tersebut.
+
+                    <br><br>
+                    Di sana, di tengah sunyinya puncak gunung, ia menemukan sebuah 
+                    lubang menganga yang gelap. Satu langkah ceroboh, satu akar pohon 
+                    yang rapuh... dan anak itu terjatuh.
+                    <br><br>
+                    Terjatuh jauh ke dalam kegelapan, menuju dunia yang telah terlupakan oleh waktu.
+
+
+
+                
+                </p>
+            </div>
+           
+        </div>
+    </div>
+    <br><br>
+    
+    <footer>
+        <h1>Turn Base RPG "Undertale"</h1>
+    </footer>
+</body>
+</html>
